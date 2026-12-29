@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RoadWatch is a pothole reporting and tracking project designed to make road complaints easier to submit and follow.">
+<title>RoadWatch | Smarter Pothole Reporting</title>
+<style>
+:root{--navy:#102440;--blue:#2469a8;--cyan:#43bdcb;--ink:#203247;--muted:#62758a;--paper:#f4f8fb;--white:#fff;--green:#238a68}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{text-decoration:none;color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:rgba(16,36,64,.97);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0b1c3022}
+nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.35rem;font-weight:800;letter-spacing:.5px}.brand span{color:var(--cyan)}
+.links{display:flex;gap:24px;align-items:center}.links a{font-size:.94rem;color:#e3edf6}.links a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid #6d8298;color:white;border-radius:8px;padding:7px 11px;font-size:1.1rem}
+.hero{background:linear-gradient(120deg,#102440 0%,#174c7a 70%,#176d83 100%);color:#fff;padding:88px 0 82px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:2px dashed #ffffff26;border-radius:50%;right:-90px;top:15px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;position:relative;z-index:1}
+.eyebrow{color:#82e5e7;text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:.8rem}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:14px 0 20px}.hero p{font-size:1.15rem;color:#dce9f4;max-width:620px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 20px;border-radius:9px;font-weight:700;background:var(--cyan);color:#09253b}.btn.outline{border:1px solid #c8dbe9;color:white;background:transparent}
+.road-art{height:300px;max-width:330px;margin:auto;background:#26384d;border-radius:26px;transform:rotate(7deg);box-shadow:0 25px 50px #06172b77;position:relative;border:8px solid #ffffff1c}
+.road-art:before{content:"";position:absolute;left:50%;top:12px;bottom:12px;border-left:5px dashed #f5d77b;transform:translateX(-50%)}
+.pothole{position:absolute;width:82px;height:42px;background:#101820;border-radius:50%;top:46%;left:31%;box-shadow:inset 0 5px 9px #000,0 3px 0 #506174}
+section{padding:70px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head h2{font-size:2rem;color:var(--navy);margin:0 0 10px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid #e1eaf0;border-radius:16px;padding:25px;box-shadow:0 8px 25px #17324a0a}.icon{width:48px;height:48px;border-radius:13px;background:#e6f5f7;color:#137d8b;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}.card h3{margin:0 0 8px;color:var(--navy)}.card p{margin:0;color:var(--muted)}
+.alt{background:#eaf2f7}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.step{background:#fff;padding:20px 15px;border-radius:14px;text-align:center;border:1px solid #dce7ef}.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:var(--blue);color:white;font-weight:800}.step h3{font-size:1rem;margin:0 0 7px;color:var(--navy)}.step p{font-size:.88rem;color:var(--muted);margin:0}
+.tech{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.tag{padding:11px 17px;background:white;border:1px solid #dce7ef;border-radius:30px;font-weight:700;color:var(--navy)}
+.status-list{max-width:760px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:13px}.status{background:white;padding:15px 18px;border-radius:10px;border-left:4px solid var(--green);display:flex;justify-content:space-between;gap:12px}.status.pending{border-left-color:#d99434}.status small{color:var(--muted);font-weight:700}
+.callout{background:var(--navy);color:white;border-radius:20px;padding:35px;text-align:center}.callout h2{margin:0 0 10px}.callout p{color:#d5e4f1;margin:0 auto 20px;max-width:700px}
+footer{background:#0b1b30;color:#c5d3df;padding:28px 0;text-align:center;font-size:.9rem}footer strong{color:white}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.road-art{height:220px;width:220px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy);padding:18px 4%;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}}
+@media(max-width:520px){.grid,.status-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:62px 0}.hero p{font-size:1rem}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="#home">ROAD<span>WATCH</span></a>
+  <button class="menu" aria-label="Toggle menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+  <div class="links">
+    <a href="#about">About</a><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#technology">Technology</a><a href="#progress">Progress</a>
+  </div>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Design Thinking &amp; Innovation Project</div>
+    <h1>Safer roads<br>start with a <span style="color:#71e0e2">report.</span></h1>
+    <p>RoadWatch is a web-based pothole reporting and tracking concept that helps people submit road complaints and follow their recorded progress.</p>
+    <div class="actions"><a class="btn" href="#workflow">Explore the project ↓</a><a class="btn outline" href="#features">View features</a></div>
+  </div>
+  <div class="road-art" aria-label="Stylised road illustration"><div class="pothole"></div></div>
+</div></section>
+<section id="about"><div class="wrap">
+  <div class="section-head"><h2>Why RoadWatch?</h2><p>Potholes can damage vehicles and create safety risks. Reporting a road issue is only the first step; people also need a way to follow what happens next.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">⚠️</div><h3>The problem</h3><p>Road damage can be hazardous, especially for two-wheelers, cyclists and pedestrians.</p></article>
+    <article class="card"><div class="icon">📍</div><h3>Reporting gap</h3><p>People may not know where to report a pothole or what details to provide.</p></article>
+    <article class="card"><div class="icon">🔎</div><h3>Follow-up gap</h3><p>After reporting, it may be difficult to check whether the complaint was received or updated.</p></article>
+  </div>
+</div></section>
+<section class="alt" id="features"><div class="wrap">
+  <div class="section-head"><h2>Project features</h2><p>The current prototype focuses on a clear and simple complaint workflow.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">🔐</div><h3>Account access</h3><p>Email and password registration and login using Firebase Authentication.</p></article>
+    <article class="card"><div class="icon">📝</div><h3>Report a pothole</h3><p>Enter the location, road type, severity and a description of the road issue.</p></article>
+    <article class="card"><div class="icon">🆔</div><h3>Unique complaint ID</h3><p>Each submitted complaint receives a RoadWatch reference ID.</p></article>
+    <article class="card"><div class="icon">🔍</div><h3>Track complaint</h3><p>Search using the complaint ID to view its recorded details and status.</p></article>
+    <article class="card"><div class="icon">🛠️</div><h3>Admin dashboard</h3><p>An admin view can review complaint records and update their status.</p></article>
+    <article class="card"><div class="icon">📊</div><h3>Dashboard summary</h3><p>Summary counters show total, pending and resolved complaints.</p></article>
+  </div>
+</div></section>
+<section id="workflow"><div class="wrap">
+  <div class="section-head"><h2>How it works</h2><p>From submitting a complaint to checking its progress.</p></div>
+  <div class="steps">
+    <article class="step"><div class="num">1</div><h3>Login</h3><p>User opens or creates an account.</p></article>
+    <article class="step"><div class="num">2</div><h3>Report</h3><p>Enter pothole and road details.</p></article>
+    <article class="step"><div class="num">3</div><h3>Save</h3><p>Complaint is stored with a unique ID.</p></article>
+    <article class="step"><div class="num">4</div><h3>Track</h3><p>Use the ID to check the status.</p></article>
+    <article class="step"><div class="num">5</div><h3>Update</h3><p>Admin updates the complaint progress.</p></article>
+  </div>
+</div></section>
+<section class="alt" id="technology"><div class="wrap">
+  <div class="section-head"><h2>Technology stack</h2><p>Tools used to build and test the student prototype.</p></div>
+  <div class="tech"><span class="tag">HTML — Structure</span><span class="tag">CSS — Design</span><span class="tag">JavaScript — Functionality</span><span class="tag">Firebase Authentication</span><span class="tag">Cloud Firestore — Database</span><span class="tag">Acode + Chrome — Development</span></div>
+</div></section>
+<section id="progress"><div class="wrap">
+  <div class="section-head"><h2>Current project progress</h2><p>We are developing the prototype step by step and testing its main workflow.</p></div>
+  <div class="status-list">
+    <div class="status"><strong>Complaint submission</strong><small>TESTED</small></div>
+    <div class="status"><strong>Complaint tracking</strong><small>TESTED</small></div>
+    <div class="status"><strong>Admin status updates</strong><small>TESTED</small></div>
+    <div class="status pending"><strong>Photo upload per complaint</strong><small>PLANNED</small></div>
+    <div class="status pending"><strong>Automatic escalation</strong><small>IN DEVELOPMENT</small></div>
+    <div class="status pending"><strong>Notifications &amp; deployment</strong><small>FUTURE WORK</small></div>
+  </div>
+  <p style="text-align:center;color:#62758a;font-size:.9rem;margin-top:22px">Note: RoadWatch records and displays complaint status. Actual road repairs require action by the responsible road authority.</p>
+</div></section>
+<section><div class="wrap"><div class="callout">
+  <h2>Report the pothole. Track the complaint.</h2>
+  <p>RoadWatch aims to make road-issue reporting more organised, visible and easier to follow.</p>
+  <a class="btn" href="#home">Back to top ↑</a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><strong>ROADWATCH</strong> · Design Thinking &amp; Innovation Project<br>Presented by: [Team members] · [Department / College]</div></footer>
+</body>
+</html>
